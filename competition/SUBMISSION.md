@@ -1,45 +1,45 @@
-# Submission
+# Precise
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+- Track: `ft-gemma`
+- Model: `google/gemma-4-E4B-it`
+- Best-use tracks: Modal and Firecrawl
+- Team lead: @Neuronspeeed
+- Branch of the public fork that holds the final code: `precise-release`
 
-## Track
+## Method
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+I trained a [rank-16 LoRA adapter](precise/README.md) on 1,728 synthetic questions with varied wording and answer boundaries. Precise extracts the value and cites the governing rule.
 
-## What changed and why
-
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Hugging Face Jobs ran Halo training. Modal ran evaluations. Firecrawl captured regulatory excerpts.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Precise gained 18.06 percentage points on Fresh, the open development set. Each document requires four correct answers.
 
-## How to reproduce
+| Evaluation seed | Base documents | Precise documents | Base responses | Precise responses |
+| --- | ---: | ---: | ---: | ---: |
+| 42 | 29/72 | 42/72 | 201/288 | 239/288 |
+| 43 | 29/72 | 42/72 | 201/288 | 239/288 |
+| 44 | 29/72 | 42/72 | 201/288 | 239/288 |
 
-```bash
-# the one command from run.command in submission.yaml
+[Three passes](precise/results.json) used one adapter (seed 1209), merged in memory. Both models ran in one job on separate H200s with BF16, thinking on, greedy decoding, batch 16 and a 1,536-token limit.
+
+## Reproduce
+
+Use the [submitted checkout](precise/evaluation.md) with Halo 1.3.1 and `--model base` for the control. The original run used local snapshots. Allow 42 minutes per model plus download time.
+
+```sh
+python -B -m competition.precise.evaluate --model precise
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+## Sources
 
-## What it builds on
-
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+I used [Halo](https://github.com/whitecircle/halo) to fine-tune [Gemma 4 E4B-it](https://huggingface.co/google/gemma-4-E4B-it). [BlitzRank](https://github.com/ContextualAI/BlitzRank/tree/076018cf6153608203029e29562c36f50273b348) ran only in a separate retrieval test.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+Unsupported answers rose from 3 to 7. Hard Federal Register accuracy fell from 39/48 to 36/48. Blind confirmation was inconclusive (22/32 to 25/32 documents). Earlier Fresh counts were 31/72 and 44/72. The shift remains unexplained.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: `@Neuronspeeed, 2026-12-12`

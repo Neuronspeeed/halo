@@ -1,0 +1,7 @@
+# Local reproductions. Keep the recipe and aggregate results tracked.
+*.jsonl
+*.arrow
+*.parquet
+*.safetensors
+checkpoint-*/
+outputs/

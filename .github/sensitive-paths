@@ -51,3 +51,5 @@ halo/checkpoint/weights_source.py
 CLAUDE.md
 AGENTS.md
 .github/sensitive-paths
+agent-docs/halo-competition.md
+agent-docs/halo-engineering.md
