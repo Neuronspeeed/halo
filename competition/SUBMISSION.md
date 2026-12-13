@@ -6,7 +6,7 @@
 - Team lead: @Neuronspeeed
 - Branch of the public fork that holds the final code: `precise-release`
 
-[Writeup and demo](https://huggingface.co/spaces/NeuronSpeed/precise-demo) · [X announcement](https://x.com/neuronspeeed/status/2132213775507812770)
+[Writeup and demo](https://huggingface.co/spaces/NeuronSpeed/precise-demo) · [X announcement](https://x.com/neuronspeeed/status/2132220018171531348)
 
 ## Method
 

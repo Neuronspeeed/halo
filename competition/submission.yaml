@@ -38,7 +38,7 @@ finetune:
   generated_with: []
   eval_command: "python -B -m competition.precise.evaluate --model precise"
   eval_data: "NeuronSpeed/precise-eval"
-  post: "https://x.com/neuronspeeed/status/2132213775507812770"
+  post: "https://x.com/neuronspeeed/status/2132220018171531348"
 partner:
   used: "Hugging Face Jobs trained Precise. Modal ran comparisons and blind confirmation. Firecrawl captured 14 regulatory sources."
   url: "https://huggingface.co/spaces/NeuronSpeed/precise-demo"
